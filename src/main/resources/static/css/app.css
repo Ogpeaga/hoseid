@@ -1,0 +1,63 @@
+/* Variaveis de design */
+:root {
+  --steel-dark: #1a1f2e;
+  --yellow:     #f5c842;
+  --green:      #3ecf8e;
+  --bg:         #f4f6fa;
+  --text:       #1a1f2e;
+}
+
+body {
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+}
+
+.topbar {
+  background: var(--steel-dark);
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: baseline;
+}
+
+.logo { font-size: 1.5rem; font-weight: 700; color: var(--yellow); }
+
+.container { max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+
+.search-form {
+  display: flex; gap: .5rem; margin-bottom: 1.5rem;
+}
+
+.search-form input {
+  flex: 1; padding: .6rem 1rem;
+  border: 2px solid #d0d5e0; border-radius: 8px; font-size: 1rem;
+}
+
+.search-form button {
+  padding: .6rem 1.4rem;
+  background: var(--yellow);
+  border: none; border-radius: 8px;
+  cursor: pointer; font-weight: 700;
+}
+
+.result-card {
+  padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;
+}
+
+.result-card.exact  { background:#d4f5e9; border-left:6px solid var(--green); }
+.result-card.approx { background:#fff8e0; border-left:6px solid var(--yellow); }
+
+.hose-size { font-size: 2.5rem; font-weight: 800; color: var(--steel-dark); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .5rem .75rem; text-align: left;
+         border-bottom: 1px solid #e0e4ed; }
+tr:hover { background: #eef1f8; }
+
+@media (max-width: 600px) {
+  .search-form { flex-direction: column; }
+  .hose-size   { font-size: 1.8rem; }
+}
