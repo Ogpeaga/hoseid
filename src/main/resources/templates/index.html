@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HoseID - Identificador de Mangueiras</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">HoseID</span>
+    <span>Identificador de Bitola de Mangueira Hidraulica</span>
+  </header>
+  <main class="container">
+    <form th:action="@{/search}" method="get" class="search-form">
+      <input type="number" name="mm" step="0.1" min="1" max="60"
+        placeholder="Diametro interno (mm)" th:value="${mm}" required>
+      <button type="submit">Identificar Bitola</button>
+    </form>
+
+    <!-- Match exato -->
+    <div th:if="${result != null and result.found and result.exactMatch}"
+         class="result-card exact">
+      <h2>Bitola identificada:</h2>
+      <p class="hose-size" th:text="${result.hoses[0].fraction}"></p>
+      <p th:text="'Nominal: ' + ${result.hoses[0].mmNominal} + ' mm'"></p>
+    </div>
+
+    <!-- Aproximacao -->
+    <div th:if="${result != null and result.found and !result.exactMatch}"
+         class="result-card approx">
+      <h2>Bitolas mais proximas:</h2>
+      <div th:each="h : ${result.hoses}" class="hose-row">
+        <span th:text="${h.fraction}"></span>
+        <span th:text="'(' + ${h.mmNominal} + ' mm)'"></span>
+      </div>
+    </div>
+
+    <!-- Tabela de referencia -->
+    <h3>Tabela SAE J517 / ISO 1436</h3>
+    <table>
+      <thead><tr>
+        <th>Bitola</th><th>Dash</th><th>Nominal(mm)</th><th>Faixa(mm)</th>
+      </tr></thead>
+      <tbody>
+        <tr th:each="s : ${allSizes}">
+          <td th:text="${s.fraction}"></td>
+          <td th:text="${s.dashSize}"></td>
+          <td th:text="${s.mmNominal}"></td>
+          <td th:text="${s.mmMin} + ' - ' + ${s.mmMax}"></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
